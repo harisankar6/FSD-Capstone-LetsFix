@@ -1,0 +1,23 @@
+# Render blueprint for the backend (optional: you can also set this up in the Render dashboard).
+services:
+  - type: web
+    name: letsfix-api
+    runtime: node
+    plan: free              # without this line a blueprint may default to a paid plan
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION     # Mongoose 9 / Express 5 need a recent Node
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI        # MongoDB Atlas connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL       # your Vercel URL, e.g. https://letsfix.vercel.app
+        sync: false
