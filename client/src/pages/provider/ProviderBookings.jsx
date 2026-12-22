@@ -23,7 +23,7 @@ export default function ProviderBookings() {
   return (
     <div>
       <h1 className="h4 fw-bold mb-3">Booking requests</h1>
-      {!p && <div className="alert alert-warning">You have not created your profile yet. <Link to="/provider/profile">Create it now</Link> so customers can find you.</div>}
+      {profile && !p && <div className="alert alert-warning">You have not created your profile yet. <Link to="/provider/profile">Create it now</Link> so customers can find you.</div>}
       {p?.verificationStatus === "pending" && <div className="alert alert-info">Your profile is waiting for admin approval. You will receive bookings once approved.</div>}
       {p?.verificationStatus === "rejected" && <div className="alert alert-danger">Your profile was rejected: {p.rejectionReason}. <Link to="/provider/profile">Update it</Link> to apply again.</div>}
 
